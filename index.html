@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#bfe3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#123240" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MiniWebsite">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>MiniWebsite</title>
+<meta name="claude:search" content="MiniWebsite is a website shop where makers sell ready-made business websites for $25 to $150 and reusable code, and buyers customize a design before checkout. It has a shop of miniature browser-window previews with filters, a customizer with live preview, a sell form with an 80/20 payout split, membership plans at $20, $25 and $30, and an owner earnings view. Light sea-blue and paper tones with a magenta accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident small-business shop, crisp shipped-product finish
+   IDEA a shop window of miniature browser windows: every product is a tiny live website
+   PICTURE a fan of three mini sites in the hero; every card and the customizer draw the site itself
+   COLOUR sea #bfe3ee field, paper #fbfbf2, ink #13242e, magenta #d6127e accent, contour brown support
+   TYPE Overpass 800 display + Overpass text
+   LAYOUT sea band with nav and hero; shop grid; sell form | payout; plans row; earnings; footer */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123240);--card:light-dark(#ffffff,#132a35);--ink:light-dark(#13242e,#e8f1f4);--mute:light-dark(#4f6470,#9db3bd);--line:light-dark(#d9e3e3,#24424f);--acc:#d6127e;--brown:light-dark(#a8551b,#e09a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:65ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.sea{background:var(--sea)}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 14px max(5vw,16px,env(safe-area-inset-left));background:var(--sea)}
+#inst{padding:8px 16px;min-height:40px;font-size:14px}#inst[hidden]{display:none}
+.tabs{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;max-width:min(440px,92vw);box-shadow:0 12px 30px -10px #0008}.toast[hidden]{display:none}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;gap:8px;align-items:center;margin-inline-end:auto}
+.logo i{width:26px;height:20px;border:3px solid var(--ink);border-radius:5px;border-top-width:7px;display:inline-block}
+nav a.l{text-decoration:none;font-weight:600;padding:10px 4px}nav a.l:hover{color:var(--acc)}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.acct{display:flex;gap:8px;align-items:center;font-size:14px}.acct select{width:auto;padding:6px 10px;min-height:40px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.acc,button.acc{background:var(--acc);color:#fff}.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-top:20px}
+.hero p{font-size:18px}.cta{display:flex;gap:10px;flex-wrap:wrap}
+.fan{position:relative;height:clamp(260px,34vw,400px)}
+.fan .mini{position:absolute;width:62%;box-shadow:0 24px 40px -18px #13242e88}
+.fan .mini:nth-child(1){left:0;top:12%;transform:rotate(-5deg)}
+.fan .mini:nth-child(2){left:20%;top:0;z-index:2}
+.fan .mini:nth-child(3){right:0;top:22%;transform:rotate(4deg);z-index:3}
+/* mini website */
+.mini{--a:#d6127e;--b:#fff;--t:#13242e;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--b);color:var(--t);aspect-ratio:4/3;display:flex;flex-direction:column;font-size:10px}
+.mini .bar{height:16px;background:var(--ink);display:flex;gap:4px;align-items:center;padding:0 6px;flex:none}.mini .bar b{width:6px;height:6px;border-radius:50%;background:var(--bg);opacity:.7}
+.mini .mn{display:flex;justify-content:space-between;align-items:center;padding:5% 7% 0;font-weight:800;font-size:1.1em}.mini .mn span{display:flex;gap:4px}.mini .mn span i{width:14px;height:3px;background:currentColor;opacity:.4;border-radius:2px}
+.mini .hb{margin:5% 7%;flex:1;border-radius:6px;background:var(--a);color:var(--b);display:flex;flex-direction:column;justify-content:center;padding:6%;gap:5px}
+.mini .hb strong{font-size:1.5em;line-height:1.05;font-family:var(--f,inherit)}.mini .hb em{width:40%;height:9px;background:var(--b);border-radius:9px;opacity:.9}
+.mini.split .hb{flex-direction:row;align-items:center}.mini.split .hb::after{content:"";flex:0 0 38%;align-self:stretch;border-radius:5px;background:var(--b);opacity:.35}
+.mini .rw{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 7% 6%}.mini .rw i{height:20px;border-radius:4px;background:var(--a);opacity:.25}
+.mini.code{background:#13242e;color:#bfe3ee;font:11px/1.5 ui-monospace,Consolas,monospace;padding:0}.mini.code pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow:hidden}
+.mini.code .k{color:#ff7ab8}.mini.code .s{color:#f6c98d}
+/* shop */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools input{max-width:260px;margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .18s}
+.card:hover{transform:translateY(-3px)}.card .meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.price{font-weight:800;white-space:nowrap}.small{font-size:13px;color:var(--mute)}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--sea)}.tag.p{background:var(--acc);color:#fff}
+.lock{font-size:13px;color:var(--acc);font-weight:600}
+.empty{padding:40px;text-align:center;border:2px dashed var(--line);border-radius:16px;grid-column:1/-1}
+/* modal */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(980px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#13242ecc}
+.mod{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:26px}
+.mod .mini{font-size:15px}
+.opts{display:grid;gap:12px}.opts label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid transparent}.sw button[aria-pressed=true]{border-color:var(--ink)}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;font-weight:400!important}.chk input{width:22px;min-height:22px;accent-color:var(--acc)}
+.tot{border-top:1.5px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tot b{font-size:28px}
+.msg{padding:12px 14px;border-radius:12px;background:var(--sea);font-weight:600;margin-top:10px}.msg:empty{display:none}
+.x{position:absolute;top:10px;right:12px;background:var(--card);color:var(--ink);width:44px;padding:0;justify-content:center}
+/* sell */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+form{display:grid;gap:14px}form label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px}
+.splitbar{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:12px 0;font-weight:800;color:#fff;font-size:14px}
+.splitbar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.gate{padding:14px;border-radius:12px;border:2px solid var(--acc);margin-bottom:6px}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.plan.on{border:3px solid var(--acc)}.plan .amt{font-size:40px;font-weight:800;line-height:1}.plan .amt small{font-size:15px;color:var(--mute);font-weight:600}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;flex:1}.plan li::before{content:"✓ ";color:var(--acc);font-weight:800}.plan li.no{color:var(--mute);text-decoration:line-through}.plan li.no::before{content:"– ";color:var(--mute)}
+/* earnings */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.kpi{background:var(--card);border-radius:14px;padding:16px;border:1.5px solid var(--line)}.kpi b{display:block;font-size:clamp(24px,3vw,32px);white-space:nowrap}
+.bars{display:grid;gap:8px}.br{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}.br span{height:18px;border-radius:4px;background:var(--acc)}.br .v{text-align:right;font-weight:800}
+footer{background:var(--ink);color:var(--bg)}footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:900px){.plans,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.mod{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero .fan{order:0}.plans,.kpis,.row2{grid-template-columns:minmax(0,1fr)}.tools input{max-width:none}.br{grid-template-columns:90px minmax(0,1fr) 60px}nav a.l{display:none}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0 0;z-index:10;background:var(--card);border-top:1.5px solid var(--line);padding:0 0 env(safe-area-inset-bottom)}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:60px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute)}
+  .tabs a.on{color:var(--acc)}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><i></i>MiniWebsite</a>
+  <a class="l" href="#shop">Shop</a><a class="l" href="#sell">Sell</a><a class="l" href="#plans">Plans</a><a class="l" href="#earnings">Earnings</a>
+  <button class="acc" id="inst" hidden>Install app</button>
+  <label class="acct">Account <select id="acct" aria-label="Account type">
+    <option value="0">Free</option><option value="1">Seller · $20</option><option value="2">Pro · $25</option><option value="3">Studio · $30</option>
+  </select></label>
+</nav>
+<header class="band sea" id="top"><div class="in hero">
+  <div>
+    <h1>Ready-made websites for businesses, built by makers</h1>
+    <p>Pick a design, make it yours with your name, colours and pages, and launch. Makers sell websites from $25 to $150 and reusable code, and keep 80% of every sale.</p>
+    <div class="cta"><a class="btn acc" href="#shop">Browse websites</a><a class="btn ghost" href="#sell">Start selling</a></div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+</div></header>
+
+<section class="band" id="shop"><div class="in">
+  <h2>Shop designs and code</h2>
+  <div class="tools">
+    <div class="chips" id="chips"></div>
+    <input id="q" type="search" placeholder="Search bakery, booking, salon…" aria-label="Search the shop">
+  </div>
+  <p class="small">Sample listings for the demo.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band sea" id="sell"><div class="in two">
+  <div>
+    <h2>Sell your websites and code</h2>
+    <div id="sellgate"></div>
+    <form id="sf">
+      <div class="row2">
+        <label>What are you selling<select id="sType"><option value="site">Ready-made website</option><option value="code">Code snippet</option></select></label>
+        <label>Category<select id="sCat"></select></label>
+      </div>
+      <label>Name<input id="sName" required maxlength="60" placeholder="Harbour Café one-page site"></label>
+      <div class="row2">
+        <label>Price (USD)<input id="sPrice" type="number" min="5" max="150" step="1" value="60" required></label>
+        <label>Main colour<input id="sCol" type="color" value="#2f7d6d"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="sPrem"> List as premium code (Studio plan)</label>
+      <label>Description<textarea id="sDesc" rows="3" maxlength="300" placeholder="What's included: pages, sections, contact form…"></textarea></label>
+      <div><button class="acc" id="sBtn">Publish listing</button></div>
+      <div class="msg" id="sMsg" role="status"></div>
+    </form>
+  </div>
+  <aside class="split">
+    <h3>Your payout on this sale</h3>
+    <div class="splitbar"><div id="bSeller" style="background:#2f7d6d;width:80%">You</div><div style="background:var(--acc);flex:1">20%</div></div>
+    <p><b id="pSeller" class="price">$48.00</b> goes to you, <b id="pFee" class="price">$12.00</b> goes to MiniWebsite.</p>
+    <p class="small">Websites are priced $25–$150. Code snippets are priced $5–$60. MiniWebsite takes 20% of every sale, and the rest goes to the seller.</p>
+  </aside>
+</div></section>
+
+<section class="band" id="plans"><div class="in">
+  <h2>Accounts</h2>
+  <p>Anyone can buy websites and code for free. Paid accounts unlock selling and premium code. Plan prices are per month.</p>
+  <div class="plans" id="planGrid"></div>
+</div></section>
+
+<section class="band sea" id="earnings"><div class="in">
+  <h2>Owner earnings: 20% of every sale, plus memberships</h2>
+  <p class="small">Sample sales for the demo, plus anything you buy on this page.</p>
+  <div class="kpis" id="kpis"></div>
+  <h3>Commission by category</h3>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b>MiniWebsite</b><br><span style="opacity:.75">The shop for ready-made business websites.</span></div>
+  <div style="opacity:.75">Demo shop: no real payments are taken.</div>
+</div></footer>
+
+<nav class="tabs" id="tabs" aria-label="App sections">
+  <a href="#shop" data-s="shop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Shop</a>
+  <a href="#sell" data-s="sell"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Sell</a>
+  <a href="#plans" data-s="plans"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16"/></svg>Plans</a>
+  <a href="#earnings" data-s="earnings"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>Earnings</a>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div style="position:relative">
+  <button class="x" id="dX" aria-label="Close">✕</button>
+  <div class="mod" id="dBody"></div>
+</div></dialog>
+
+<script>
+{
+const TIERS=[{n:'Free',p:0},{n:'Seller',p:20},{n:'Pro',p:25},{n:'Studio',p:30}];
+const PERKS=['Buy websites and code','Sell websites and code','Buy premium code','Sell premium code'];
+const can={buyPrem:t=>t>=2,sell:t=>t>=1,sellPrem:t=>t>=3};
+const CATS=['Food','Beauty','Trades','Health','Creative','Retail','Code'];
+const PALS=[['#7a3b1d','#fff6ec'],['#2f7d6d','#f3fbf8'],['#1d2bd8','#ffffff'],['#d6127e','#fff5fa'],['#13242e','#f4f1e8'],['#a8551b','#fffaf2']];
+const FONTS=[['Overpass','Clean'],['Playfair Display','Elegant'],['Space Grotesk','Modern']];
+const SEED=[
+ {id:'s1',type:'site',name:'Crumb & Co.',cat:'Food',price:65,seller:'Rosa L.',c:0,l:'hero',d:'Five-page bakery site with menu, order form and opening hours.'},
+ {id:'s2',type:'site',name:'Glow Studio',cat:'Beauty',price:89,seller:'Kemi A.',c:3,l:'split',d:'Salon site with services, price list and booking section.'},
+ {id:'s3',type:'site',name:'Rapid Pipes',cat:'Trades',price:45,seller:'Dan O.',c:2,l:'hero',d:'Plumber one-pager with call button, service areas and reviews block.'},
+ {id:'s4',type:'site',name:'Calm Dental',cat:'Health',price:120,seller:'Priya S.',c:1,l:'split',d:'Clinic site with team, treatments, FAQ and appointment form.'},
+ {id:'s5',type:'site',name:'Lens & Light',cat:'Creative',price:150,seller:'Tomas R.',c:4,l:'split',d:'Photography portfolio with galleries, packages and contact page.'},
+ {id:'s6',type:'site',name:'Corner Books',cat:'Retail',price:35,seller:'Mae W.',c:5,l:'hero',d:'Small shop landing page with featured items and store map.'},
+ {id:'s7',type:'site',name:'Taco Norte',cat:'Food',price:25,seller:'Luis M.',c:3,l:'hero',d:'Food truck page with weekly locations and menu.'},
+ {id:'c1',type:'code',name:'Booking calendar',cat:'Code',price:12,seller:'Kemi A.',prem:false,d:'Drop-in weekly calendar with time slots.',src:['<span class="k">const</span> slots = week(<span class="s">"9:00"</span>,<span class="s">"17:00"</span>)','slots.render(<span class="s">"#book"</span>)']},
+ {id:'c2',type:'code',name:'Sticky contact bar',cat:'Code',price:5,seller:'Dan O.',prem:false,d:'Call and email buttons pinned to the bottom on phones.',src:['<span class="k">.bar</span>{position:sticky;','  bottom:0}']},
+ {id:'c3',type:'code',name:'Online menu + cart',cat:'Code',price:48,seller:'Rosa L.',prem:true,d:'Menu with categories, cart and order summary.',src:['<span class="k">import</span> Cart <span class="k">from</span> <span class="s">"./cart"</span>','cart.add(item, qty)']},
+ {id:'c4',type:'code',name:'Reviews carousel',cat:'Code',price:9,seller:'Mae W.',prem:false,d:'Swipeable customer reviews with star ratings.',src:['<span class="k">new</span> Carousel(<span class="s">".reviews"</span>)']},
+ {id:'c5',type:'code',name:'Members area kit',cat:'Code',price:60,seller:'Priya S.',prem:true,d:'Sign-in screens, account page and gated content.',src:['<span class="k">await</span> auth.signIn(email)','guard(<span class="s">"/members"</span>)']}
+];
+const SALES=[['Food',1840],['Beauty',2310],['Trades',960],['Health',3120],['Creative',1650],['Retail',540],['Code',1275]];
+const MEMBERS=[0,42,27,15];
+const st=(()=>{try{return JSON.parse(localStorage.getItem('mw-state'))||{}}catch(e){return{}}})();
+st.tier=st.tier||0;st.mine=st.mine||[];st.buys=st.buys||[];
+const save=()=>{try{localStorage.setItem('mw-state',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+const all=()=>SEED.concat(st.mine);
+let filter='All',cur=null,opt={};
+
+function mini(it,o={}){
+  if(it.type==='code')return `<div class="mini code"><div class="bar"><b></b><b></b><b></b></div><pre>${(it.src||['// '+esc(it.name)]).join('\n')}</pre></div>`;
+  const p=o.pal||(it.col?[it.col,'#ffffff']:PALS[it.c||0]);
+  return `<div class="mini ${it.l||'hero'}" style="--a:${p[0]};--b:${p[1]};--f:'${o.font||'Overpass'}'"><div class="bar"><b></b><b></b><b></b></div><div class="mn">${esc(o.name||it.name)}<span><i></i><i></i><i></i></span></div><div class="hb"><strong>${esc(o.name||it.name)}</strong><em></em></div><div class="rw"><i></i><i></i><i></i></div></div>`;
+}
+$('fan').innerHTML=[SEED[1],SEED[0],SEED[3]].map(it=>mini(it)).join('');
+
+function chips(){
+  $('chips').innerHTML=['All','Websites','Code','Premium'].map(c=>`<button class="chip" aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join('');
+}
+function grid(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=all().filter(it=>(filter==='All'||(filter==='Websites'&&it.type==='site')||(filter==='Code'&&it.type==='code'&&!it.prem)||(filter==='Premium'&&it.prem))&&(!q||(it.name+' '+it.cat+' '+it.d).toLowerCase().includes(q)));
+  $('grid').innerHTML=list.length?list.map(it=>`<article class="card" tabindex="0" data-id="${esc(it.id)}">${mini(it)}
+    <div class="meta"><h3 style="margin:0">${esc(it.name)}</h3><span class="price">${money(it.price)}</span></div>
+    <div class="meta"><span class="small">${esc(it.cat)} · by ${esc(it.seller)}</span>${it.prem?'<span class="tag p">Premium</span>':`<span class="tag">${it.type==='site'?'Website':'Code'}</span>`}</div>
+    ${it.prem&&!can.buyPrem(st.tier)?'<span class="lock">Needs Pro ($25) or Studio ($30)</span>':''}</article>`).join(''):'<div class="empty">Nothing matches that search. Try another word or the All filter.</div>';
+}
+const ADD=[['pages','Extra pages (3)',20],['logo','Logo with your business name',15],['setup','We set it up on your domain',30]];
+function total(){const base=cur.price;return base+ADD.reduce((s,[k,,v])=>s+(opt[k]?v:0),0)}
+function openItem(id){
+  cur=all().find(x=>x.id===id);if(!cur)return;
+  opt={name:cur.name,pal:cur.col?[cur.col,'#ffffff']:PALS[cur.c||0],font:'Overpass'};
+  draw();$('dlg').showModal();
+}
+function draw(){
+  const it=cur,locked=it.prem&&!can.buyPrem(st.tier),site=it.type==='site';
+  $('dBody').innerHTML=`<div><div id="pv">${mini(it,opt)}</div><p style="margin-top:14px">${esc(it.d)}</p><p class="small">${esc(it.cat)} · sold by ${esc(it.seller)}</p></div>
+  <div class="opts"><h2 id="dTitle" style="margin:0">${esc(it.name)}</h2>
+  ${site?`<label>Business name<input id="oName" value="${esc(opt.name)}" maxlength="30"></label>
+  <div><div class="small" style="font-weight:600;color:var(--ink)">Colours</div><div class="sw">${PALS.map((p,i)=>`<button aria-label="Colour set ${i+1}" aria-pressed="${opt.pal[0]===p[0]}" data-p="${i}" style="background:linear-gradient(135deg,${p[0]} 55%,${p[1]} 55%)"></button>`).join('')}</div></div>
+  <label>Font<select id="oFont">${FONTS.map(([f,n])=>`<option value="${f}" ${opt.font===f?'selected':''}>${n}</option>`).join('')}</select></label>
+  ${ADD.map(([k,n,v])=>`<label class="chk"><input type="checkbox" data-a="${k}" ${opt[k]?'checked':''}> ${n} <span class="price" style="margin-inline-start:auto">+${money(v)}</span></label>`).join('')}`
+  :`<p>${it.prem?'Premium code: full source, updates and support from the seller.':'Standard code: full source you can drop into any site.'}</p>`}
+  <div class="tot"><div><div class="small">Total</div><b id="tot">${money(total())}</b></div>
+  <button class="acc" id="buy" ${locked?'disabled':''}>${locked?'Pro plan needed':'Buy now'}</button></div>
+  ${locked?'<a class="small" href="#plans" id="toPlans">Premium code needs the Pro ($25) or Studio ($30) plan. See plans.</a>':''}
+  <div class="msg" id="dMsg" role="status"></div></div>`;
+}
+$('dBody').addEventListener('input',e=>{
+  if(e.target.id==='oName'){opt.name=e.target.value||cur.name;$('pv').innerHTML=mini(cur,opt)}
+  if(e.target.id==='oFont'){opt.font=e.target.value;$('pv').innerHTML=mini(cur,opt)}
+  if(e.target.dataset.a){opt[e.target.dataset.a]=e.target.checked;$('tot').textContent=money(total())}
+});
+$('dBody').addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]');if(p){opt.pal=PALS[+p.dataset.p];draw();return}
+  if(e.target.id==='toPlans')$('dlg').close();
+  if(e.target.id==='buy'){
+    st.buys.push({cat:cur.cat,amt:total()});save();earn();
+    e.target.disabled=true;e.target.textContent='Ordered';
+    $('dMsg').textContent=`Demo order placed for ${money(total())}. No payment was taken. The seller gets ${money(total()*.8)} and MiniWebsite gets ${money(total()*.2)}.`;
+  }
+});
+$('dX').onclick=()=>$('dlg').close();
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openItem(c.dataset.id)});
+$('grid').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)openItem(c.dataset.id)}});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){filter=c.dataset.c;chips();grid()}});
+$('q').addEventListener('input',grid);
+
+/* sell */
+$('sCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+function sellUI(){
+  const t=st.tier,ok=can.sell(t),isCode=$('sType').value==='code';
+  $('sellgate').innerHTML=ok?'':'<div class="gate"><b>Selling needs a paid account.</b> Free accounts can buy websites and code. Pick the Seller plan ($20) or higher to list your own work. <a href="#plans">See plans</a></div>';
+  [...$('sf').elements].forEach(el=>el.disabled=!ok);
+  $('sPrem').disabled=!ok||!isCode||!can.sellPrem(t);if($('sPrem').disabled)$('sPrem').checked=false;
+  $('sPrice').min=isCode?5:25;$('sPrice').max=isCode?60:150;
+  if(isCode)$('sCat').value='Code';
+  payout();
+}
+function payout(){
+  const v=Math.max(0,+$('sPrice').value||0);
+  $('pSeller').textContent=money(v*.8);$('pFee').textContent=money(v*.2);$('bSeller').style.background=$('sCol').value;
+}
+$('sType').onchange=sellUI;$('sPrice').oninput=payout;$('sCol').oninput=payout;
+$('sf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const isCode=$('sType').value==='code',v=+$('sPrice').value,lo=isCode?5:25,hi=isCode?60:150;
+  if(!(v>=lo&&v<=hi)){$('sMsg').textContent=`${isCode?'Code':'Websites'} must be priced from $${lo} to $${hi}.`;return}
+  const it={id:'m'+Date.now(),type:isCode?'code':'site',name:$('sName').value.trim(),cat:isCode?'Code':$('sCat').value,price:v,seller:'You',col:$('sCol').value,l:'hero',prem:isCode&&$('sPrem').checked,d:$('sDesc').value.trim()||'New listing.'};
+  st.mine.unshift(it);save();grid();
+  $('sMsg').textContent=`Listed "${it.name}" in the shop. You'll get ${money(v*.8)} per sale.`;
+  $('sName').value='';$('sDesc').value='';
+});
+
+/* plans */
+function plans(){
+  $('planGrid').innerHTML=TIERS.map((t,i)=>`<div class="plan ${st.tier===i?'on':''}"><h3 style="margin:0">${t.n}</h3>
+   <div class="amt">${t.p?'$'+t.p:'Free'}${t.p?'<small> /month</small>':''}</div>
+   <ul>${PERKS.map((p,j)=>`<li class="${(j===0||j<=i)?'':'no'}">${p}</li>`).join('')}</ul>
+   <button class="${st.tier===i?'ghost':'acc'}" data-t="${i}" ${st.tier===i?'disabled':''}>${st.tier===i?'Current plan':'Choose '+t.n}</button></div>`).join('');
+}
+$('planGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTier(+b.dataset.t)});
+$('acct').onchange=e=>setTier(+e.target.value);
+function setTier(t){st.tier=t;save();$('acct').value=t;plans();sellUI();grid()}
+
+/* earnings */
+function earn(){
+  const sales=SALES.map(([c,v])=>[c,v+st.buys.filter(b=>b.cat===c).reduce((s,b)=>s+b.amt,0)]);
+  const gross=sales.reduce((s,[,v])=>s+v,0),comm=gross*.2,subs=MEMBERS.reduce((s,n,i)=>s+n*TIERS[i].p,0);
+  $('kpis').innerHTML=[['Sales by makers',gross],['Your 20% commission',comm],['Memberships this month',subs],['Your total',comm+subs]].map(([l,v])=>`<div class="kpi"><span class="small">${l}</span><b>${money(Math.round(v))}</b></div>`).join('');
+  const mx=Math.max(...sales.map(s=>s[1]));
+  $('bars').innerHTML=sales.sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="br"><div>${c}</div><span style="width:${v/mx*100}%"></span><div class="v">${money(Math.round(v*.2))}</div></div>`).join('');
+}
+
+$('acct').value=st.tier;chips();grid();plans();sellUI();earn();
+
+/* app: install, offline, tab bar */
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').hidden=false});
+window.addEventListener('appinstalled',()=>{$('inst').hidden=true;deferred=null;toast('MiniWebsite is installed. Open it from your home screen or apps list.')});
+if(ios&&!standalone)$('inst').hidden=false;
+$('inst').onclick=async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('inst').hidden=true}
+  else if(ios)toast('To install: tap the Share button in Safari, then "Add to Home Screen".');
+};
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.addEventListener('offline',()=>toast('You\'re offline. The app still works, and changes are saved on this device.'));
+window.addEventListener('online',()=>toast('Back online.'));
+const secs=['shop','sell','plans','earnings'].map(id=>$(id));
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
