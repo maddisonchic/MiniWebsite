@@ -7,9 +7,21 @@ A website shop that people can install as an app. Makers sell ready-made busines
 | File | What it does |
 | --- | --- |
 | `index.html` | The whole app: shop, customizer, sell form, plans, earnings |
+| `firebase-config.js` | Keys for online sign-in (empty = accounts saved on each device) |
 | `manifest.webmanifest` | App name, icons and colours used when it's installed |
 | `sw.js` | Service worker: lets the app open offline |
 | `icons/` | App icons (192, 512, Apple touch icon, favicon) |
+
+## Sign-in
+
+People can browse without an account. Buying, selling and choosing a plan need an account, so the app asks people to sign in or create one at that point.
+
+There are two modes, set in `firebase-config.js`:
+
+- **Device accounts (now, while `apiKey` is empty).** Sign-in works right away, but each account is saved only on the phone or computer where it was made. Passwords are stored as salted SHA-256 hashes, not as plain text.
+- **Online accounts (Firebase).** Fill in `firebase-config.js` using the steps at the top of that file. People can then sign in on any device, use **Continue with Google**, and reset a forgotten password by email. It's free on Firebase's starter plan.
+
+Plans, listings and purchases are still saved per account on each device. They move online once there's a database (the next step after Firebase sign-in).
 
 ## Try it on your computer
 
@@ -34,4 +46,4 @@ Whenever you change `index.html` or the icons, change `VERSION` at the top of `s
 
 ## Still a demo
 
-Payments and accounts are not real yet. Listings and purchases are saved only on each person's own device. A real launch needs sign-in, a shared database, and a payment service such as Stripe Connect to split each sale 80/20.
+Payments are not real yet. Listings and purchases are saved only on each person's own device. A real launch needs Firebase sign-in turned on, a shared database, and a payment service such as Stripe Connect to split each sale 80/20.

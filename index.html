@@ -42,7 +42,17 @@ nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:calc(14p
 nav a.l{text-decoration:none;font-weight:600;padding:10px 4px}nav a.l:hover{color:var(--acc)}
 select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.acct{display:flex;gap:8px;align-items:center;font-size:14px}.acct select{width:auto;padding:6px 10px;min-height:40px}
+[hidden]{display:none!important}
+.who{display:flex;gap:8px;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:inline-grid;place-items:center;font-weight:800;flex:none}
+#me{background:var(--card);color:var(--ink);padding:5px 16px 5px 5px;max-width:220px}#me span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog.sm{max-width:min(440px,94vw)}.sm .pad{position:relative;padding:28px 26px 24px;display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sea);border-radius:999px;padding:4px}.seg button{background:transparent;color:var(--ink);justify-content:center}.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px -3px #13242e55}
+.pw{position:relative;display:block}.pw input{padding-right:76px}.pw button{position:absolute;right:4px;top:4px;background:transparent;color:var(--ink);padding:6px 12px;min-height:36px;font-size:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1.5px solid var(--line)}
+.err{color:var(--acc);font-weight:600;font-size:14px}.err:empty{display:none}
+.wide{width:100%;justify-content:center}
+.link{background:none;color:var(--ink);text-decoration:underline;font-weight:600;padding:6px 0;min-height:36px;justify-self:start}
 button,.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.acc,button.acc{background:var(--acc);color:#fff}.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -119,9 +129,7 @@ footer{background:var(--ink);color:var(--bg)}footer .in{display:flex;flex-wrap:w
   <a class="logo" href="#top"><i></i>MiniWebsite</a>
   <a class="l" href="#shop">Shop</a><a class="l" href="#sell">Sell</a><a class="l" href="#plans">Plans</a><a class="l" href="#earnings">Earnings</a>
   <button class="acc" id="inst" hidden>Install app</button>
-  <label class="acct">Account <select id="acct" aria-label="Account type">
-    <option value="0">Free</option><option value="1">Seller · $20</option><option value="2">Pro · $25</option><option value="3">Studio · $30</option>
-  </select></label>
+  <span class="who" id="who"></span>
 </nav>
 <header class="band sea" id="top"><div class="in hero">
   <div>
@@ -197,11 +205,39 @@ footer{background:var(--ink);color:var(--bg)}footer .in{display:flex;flex-wrap:w
 </nav>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<dialog id="authDlg" class="sm" aria-labelledby="aTitle"><div class="pad">
+  <button class="x" id="aX" aria-label="Close">✕</button>
+  <h2 id="aTitle" style="margin:0">Sign in</h2>
+  <p class="small" id="aWhy" style="margin:0"></p>
+  <div class="seg" role="group" aria-label="Sign in or create an account"><button type="button" data-m="in">Sign in</button><button type="button" data-m="up">Create account</button></div>
+  <form id="af" novalidate>
+    <label id="aNameL">Your name<input id="aName" autocomplete="name" maxlength="40"></label>
+    <label>Email<input id="aEmail" type="email" autocomplete="email" inputmode="email"></label>
+    <label>Password<span class="pw"><input id="aPass" type="password" autocomplete="current-password"><button type="button" id="aShow" aria-label="Show password">Show</button></span></label>
+    <div class="err" id="aErr" role="alert"></div>
+    <button class="acc wide" id="aGo">Sign in</button>
+    <button type="button" class="link" id="aForgot">Forgot password?</button>
+  </form>
+  <div id="aGoogleWrap" style="display:grid;gap:14px"><div class="or">or</div><button class="ghost wide" id="aGoogle">Continue with Google</button></div>
+  <p class="small" id="aNote" style="margin:0"></p>
+</div></dialog>
+
+<dialog id="meDlg" class="sm" aria-labelledby="mTitle"><div class="pad">
+  <button class="x" id="mX" aria-label="Close">✕</button>
+  <div style="display:flex;gap:14px;align-items:center"><span class="av" id="mAv" style="width:52px;height:52px;font-size:22px"></span><div><h2 id="mTitle" style="margin:0;font-size:24px"></h2><div class="small" id="mEmail"></div></div></div>
+  <label style="font-weight:600;font-size:14px;display:grid;gap:4px">Your plan<select id="acct">
+    <option value="0">Free</option><option value="1">Seller · $20/month</option><option value="2">Pro · $25/month</option><option value="3">Studio · $30/month</option>
+  </select></label>
+  <p class="small" style="margin:0">Plan changes are a demo: no payment is taken.</p>
+  <button class="ghost wide" id="signOut">Sign out</button>
+</div></dialog>
+
 <dialog id="dlg" aria-labelledby="dTitle"><div style="position:relative">
   <button class="x" id="dX" aria-label="Close">✕</button>
   <div class="mod" id="dBody"></div>
 </div></dialog>
 
+<script src="firebase-config.js"></script>
 <script>
 {
 const TIERS=[{n:'Free',p:0},{n:'Seller',p:20},{n:'Pro',p:25},{n:'Studio',p:30}];
@@ -226,9 +262,12 @@ const SEED=[
 ];
 const SALES=[['Food',1840],['Beauty',2310],['Trades',960],['Health',3120],['Creative',1650],['Retail',540],['Code',1275]];
 const MEMBERS=[0,42,27,15];
-const st=(()=>{try{return JSON.parse(localStorage.getItem('mw-state'))||{}}catch(e){return{}}})();
-st.tier=st.tier||0;st.mine=st.mine||[];st.buys=st.buys||[];
-const save=()=>{try{localStorage.setItem('mw-state',JSON.stringify(st))}catch(e){}};
+let user=null;
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const fix=s=>{s=s||{};s.tier=s.tier||0;s.mine=s.mine||[];s.buys=s.buys||[];return s};
+const keyFor=u=>u?'mw-state:'+u.id:'mw-state';
+let st=fix(null);
+const save=()=>{if(user)try{localStorage.setItem(keyFor(user),JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
@@ -270,7 +309,7 @@ function draw(){
   ${ADD.map(([k,n,v])=>`<label class="chk"><input type="checkbox" data-a="${k}" ${opt[k]?'checked':''}> ${n} <span class="price" style="margin-inline-start:auto">+${money(v)}</span></label>`).join('')}`
   :`<p>${it.prem?'Premium code: full source, updates and support from the seller.':'Standard code: full source you can drop into any site.'}</p>`}
   <div class="tot"><div><div class="small">Total</div><b id="tot">${money(total())}</b></div>
-  <button class="acc" id="buy" ${locked?'disabled':''}>${locked?'Pro plan needed':'Buy now'}</button></div>
+  <button class="acc" id="buy" ${locked&&user?'disabled':''}>${!user?'Sign in to buy':locked?'Pro plan needed':'Buy now'}</button></div>
   ${locked?'<a class="small" href="#plans" id="toPlans">Premium code needs the Pro ($25) or Studio ($30) plan. See plans.</a>':''}
   <div class="msg" id="dMsg" role="status"></div></div>`;
 }
@@ -283,6 +322,8 @@ $('dBody').addEventListener('click',e=>{
   const p=e.target.closest('[data-p]');if(p){opt.pal=PALS[+p.dataset.p];draw();return}
   if(e.target.id==='toPlans')$('dlg').close();
   if(e.target.id==='buy'){
+    if(!needUser('Sign in or create a free account to buy.'))return;
+    if(cur.prem&&!can.buyPrem(st.tier)){draw();return}
     st.buys.push({cat:cur.cat,amt:total()});save();earn();
     e.target.disabled=true;e.target.textContent='Ordered';
     $('dMsg').textContent=`Demo order placed for ${money(total())}. No payment was taken. The seller gets ${money(total()*.8)} and MiniWebsite gets ${money(total()*.2)}.`;
@@ -297,8 +338,8 @@ $('q').addEventListener('input',grid);
 /* sell */
 $('sCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 function sellUI(){
-  const t=st.tier,ok=can.sell(t),isCode=$('sType').value==='code';
-  $('sellgate').innerHTML=ok?'':'<div class="gate"><b>Selling needs a paid account.</b> Free accounts can buy websites and code. Pick the Seller plan ($20) or higher to list your own work. <a href="#plans">See plans</a></div>';
+  const t=st.tier,ok=!!user&&can.sell(t),isCode=$('sType').value==='code';
+  $('sellgate').innerHTML=ok?'':!user?'<div class="gate"><b>Sign in to sell.</b> Selling needs a paid account: the Seller plan ($20) or higher. <button type="button" class="link" data-signin>Sign in or create an account</button></div>':'<div class="gate"><b>Selling needs a paid account.</b> Free accounts can buy websites and code. Pick the Seller plan ($20) or higher to list your own work. <a href="#plans">See plans</a></div>';
   [...$('sf').elements].forEach(el=>el.disabled=!ok);
   $('sPrem').disabled=!ok||!isCode||!can.sellPrem(t);if($('sPrem').disabled)$('sPrem').checked=false;
   $('sPrice').min=isCode?5:25;$('sPrice').max=isCode?60:150;
@@ -312,9 +353,10 @@ function payout(){
 $('sType').onchange=sellUI;$('sPrice').oninput=payout;$('sCol').oninput=payout;
 $('sf').addEventListener('submit',e=>{
   e.preventDefault();
+  if(!needUser('Sign in to sell.'))return;
   const isCode=$('sType').value==='code',v=+$('sPrice').value,lo=isCode?5:25,hi=isCode?60:150;
   if(!(v>=lo&&v<=hi)){$('sMsg').textContent=`${isCode?'Code':'Websites'} must be priced from $${lo} to $${hi}.`;return}
-  const it={id:'m'+Date.now(),type:isCode?'code':'site',name:$('sName').value.trim(),cat:isCode?'Code':$('sCat').value,price:v,seller:'You',col:$('sCol').value,l:'hero',prem:isCode&&$('sPrem').checked,d:$('sDesc').value.trim()||'New listing.'};
+  const it={id:'m'+Date.now(),type:isCode?'code':'site',name:$('sName').value.trim(),cat:isCode?'Code':$('sCat').value,price:v,seller:user.name,col:$('sCol').value,l:'hero',prem:isCode&&$('sPrem').checked,d:$('sDesc').value.trim()||'New listing.'};
   st.mine.unshift(it);save();grid();
   $('sMsg').textContent=`Listed "${it.name}" in the shop. You'll get ${money(v*.8)} per sale.`;
   $('sName').value='';$('sDesc').value='';
@@ -322,14 +364,15 @@ $('sf').addEventListener('submit',e=>{
 
 /* plans */
 function plans(){
-  $('planGrid').innerHTML=TIERS.map((t,i)=>`<div class="plan ${st.tier===i?'on':''}"><h3 style="margin:0">${t.n}</h3>
+  $('planGrid').innerHTML=TIERS.map((t,i)=>{const on=!!user&&st.tier===i;return `<div class="plan ${on?'on':''}"><h3 style="margin:0">${t.n}</h3>
    <div class="amt">${t.p?'$'+t.p:'Free'}${t.p?'<small> /month</small>':''}</div>
    <ul>${PERKS.map((p,j)=>`<li class="${(j===0||j<=i)?'':'no'}">${p}</li>`).join('')}</ul>
-   <button class="${st.tier===i?'ghost':'acc'}" data-t="${i}" ${st.tier===i?'disabled':''}>${st.tier===i?'Current plan':'Choose '+t.n}</button></div>`).join('');
+   <button class="${on?'ghost':'acc'}" data-t="${i}" ${on?'disabled':''}>${on?'Current plan':user?'Choose '+t.n:i?'Sign up for '+t.n:'Create free account'}</button></div>`}).join('');
 }
-$('planGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTier(+b.dataset.t)});
+$('planGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=+b.dataset.t;if(!user){pendingTier=t;openAuth('up',`Create an account to start the ${TIERS[t].n} plan.`);return}setTier(t)});
 $('acct').onchange=e=>setTier(+e.target.value);
-function setTier(t){st.tier=t;save();$('acct').value=t;plans();sellUI();grid()}
+let pendingTier=null;
+function setTier(t){if(!user)return;st.tier=t;save();$('acct').value=t;plans();sellUI();grid()}
 
 /* earnings */
 function earn(){
@@ -340,7 +383,109 @@ function earn(){
   $('bars').innerHTML=sales.sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="br"><div>${c}</div><span style="width:${v/mx*100}%"></span><div class="v">${money(Math.round(v*.2))}</div></div>`).join('');
 }
 
-$('acct').value=st.tier;chips();grid();plans();sellUI();earn();
+/* accounts: Firebase when firebase-config.js has keys, otherwise accounts saved on this device */
+const FB=window.MW_FIREBASE||{},useFb=!!FB.apiKey,FBV='10.14.1';
+function setUser(u){
+  user=u;
+  if(u){
+    let s=load(keyFor(u));
+    if(!s){const g=fix(load('mw-state'));s={tier:g.tier,mine:g.mine.map(it=>({...it,seller:u.name})),buys:g.buys};try{localStorage.removeItem('mw-state')}catch(e){}}
+    st=fix(s);save();
+  }else st=fix(null);
+  $('acct').value=st.tier;who();grid();plans();sellUI();earn();
+  if(cur&&$('dlg').open)draw();
+}
+function who(){
+  $('who').innerHTML=user?`<button id="me" aria-label="Your account"><span class="av">${esc((user.name[0]||'?').toUpperCase())}</span><span>${esc(user.name)}</span></button>`:'<button class="ghost" data-signin>Sign in</button>';
+}
+function needUser(why){if(user)return true;openAuth('up',why);return false}
+let mode='in';
+function openAuth(m,why){mode=m;$('aWhy').textContent=why||'';$('aWhy').hidden=!why;$('aErr').textContent='';authUI();if(!$('authDlg').open)$('authDlg').showModal();($('aName').offsetParent?$('aName'):$('aEmail')).focus()}
+function authUI(){
+  const up=mode==='up';
+  $('aTitle').textContent=up?'Create your account':'Sign in';
+  document.querySelectorAll('#authDlg [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  $('aNameL').hidden=!up;$('aGo').textContent=up?'Create account':'Sign in';
+  $('aPass').autocomplete=up?'new-password':'current-password';
+  $('aForgot').hidden=up||!useFb;$('aGoogleWrap').hidden=!useFb;
+  $('aNote').textContent=useFb?'':'For now, accounts are saved on this device only. You can sign in on this device, but not on others.';
+}
+const fbMsg=x=>({'auth/invalid-credential':"That email and password don't match.",'auth/wrong-password':"That email and password don't match.",'auth/user-not-found':"That email and password don't match.",'auth/email-already-in-use':'There is already an account with that email. Sign in instead.','auth/weak-password':'Choose a stronger password (at least 8 characters).','auth/invalid-email':'Please enter a valid email address.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/popup-closed-by-user':'The Google window was closed before you finished signing in.','auth/unauthorized-domain':'Sign-in isn’t allowed on this web address yet. Add it under Authorized domains in Firebase.'}[x&&x.code]||'Something went wrong. Please try again.');
+const fbUser=u=>({id:u.uid,name:u.displayName||(u.email||'Member').split('@')[0],email:u.email||''});
+let fbP=null;
+function fbReady(){
+  return fbP||(fbP=new Promise((ok,no)=>{
+    const add=s=>new Promise((r,j)=>{const t=document.createElement('script');t.src=`https://www.gstatic.com/firebasejs/${FBV}/${s}`;t.onload=r;t.onerror=()=>j({msg:"Couldn't reach the sign-in service. Check your connection and try again."});document.head.appendChild(t)});
+    add('firebase-app-compat.js').then(()=>add('firebase-auth-compat.js')).then(()=>{
+      firebase.initializeApp(FB);const A=firebase.auth();
+      A.onAuthStateChanged(u=>{if((u?u.uid:null)!==(user?user.id:null))setUser(u?fbUser(u):null)});
+      ok(A);
+    }).catch(e=>{fbP=null;no(e)});
+  }));
+}
+async function fbAuth(m,name,email,pw){
+  const A=await fbReady();
+  if(m==='up'){const c=await A.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:name});return fbUser(c.user)}
+  return fbUser((await A.signInWithEmailAndPassword(email,pw)).user);
+}
+async function hash(salt,pw){
+  if(!(window.crypto&&crypto.subtle))throw{msg:'Sign-in needs a secure (https) web address.'};
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function localAuth(m,name,email,pw){
+  const U=load('mw-users')||{};
+  if(m==='up'){
+    if(U[email])throw{msg:'There is already an account with that email. Sign in instead.'};
+    const salt=[...crypto.getRandomValues(new Uint32Array(4))].join('-');
+    U[email]={id:'u'+Date.now().toString(36),name,email,salt,hash:await hash(salt,pw)};
+  }else if(!U[email]||U[email].hash!==await hash(U[email].salt,pw))throw{msg:"That email and password don't match an account on this device."};
+  try{localStorage.setItem('mw-users',JSON.stringify(U));localStorage.setItem('mw-session',email)}catch(x){throw{msg:"This browser won't let MiniWebsite save your account."}}
+  return{id:U[email].id,name:U[email].name,email};
+}
+function done(u,isNew){
+  setUser(u);$('authDlg').close();$('aPass').value='';
+  toast(isNew?`Welcome to MiniWebsite, ${u.name}!`:`Signed in as ${u.name}.`);
+  if(pendingTier!==null){setTier(pendingTier);pendingTier=null}
+}
+$('af').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('aName').value.trim(),email=$('aEmail').value.trim().toLowerCase(),pw=$('aPass').value,err=m=>{$('aErr').textContent=m};
+  if(mode==='up'&&!name)return err('Please enter your name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return err('Please enter a valid email address.');
+  if(pw.length<8)return err('Your password needs at least 8 characters.');
+  $('aGo').disabled=true;err('');
+  try{done(useFb?await fbAuth(mode,name,email,pw):await localAuth(mode,name,email,pw),mode==='up')}catch(x){err(x.msg||fbMsg(x))}
+  $('aGo').disabled=false;
+});
+$('aGoogle').onclick=async()=>{
+  try{
+    const A=await fbReady(),p=new firebase.auth.GoogleAuthProvider();let c;
+    try{c=await A.signInWithPopup(p)}catch(x){if(x.code==='auth/popup-blocked'||x.code==='auth/operation-not-supported-in-this-environment'){await A.signInWithRedirect(p);return}throw x}
+    done(fbUser(c.user),!!(c.additionalUserInfo&&c.additionalUserInfo.isNewUser));
+  }catch(x){$('aErr').textContent=x.msg||fbMsg(x)}
+};
+$('aForgot').onclick=async()=>{
+  const email=$('aEmail').value.trim();
+  if(!email){$('aErr').textContent='Type your email above first, then tap Forgot password.';return}
+  try{await (await fbReady()).sendPasswordResetEmail(email);$('aErr').textContent='';toast("If there's an account for that email, a reset link is on its way.")}catch(x){$('aErr').textContent=x.msg||fbMsg(x)}
+};
+$('aShow').onclick=()=>{const p=$('aPass'),show=p.type==='password';p.type=show?'text':'password';$('aShow').textContent=show?'Hide':'Show';$('aShow').setAttribute('aria-label',show?'Hide password':'Show password')};
+document.querySelectorAll('#authDlg [data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('aErr').textContent='';authUI()});
+$('aX').onclick=()=>{pendingTier=null;$('authDlg').close()};
+$('mX').onclick=()=>$('meDlg').close();
+document.addEventListener('click',e=>{if(e.target.closest('[data-signin]'))openAuth('in');if(e.target.closest('#me')){$('mAv').textContent=(user.name[0]||'?').toUpperCase();$('mTitle').textContent=user.name;$('mEmail').textContent=user.email;$('acct').value=st.tier;$('meDlg').showModal()}});
+$('signOut').onclick=async()=>{
+  if(useFb)try{await (await fbReady()).signOut()}catch(x){}
+  try{localStorage.removeItem('mw-session')}catch(x){}
+  setUser(null);$('meDlg').close();toast('Signed out.');
+};
+
+chips();
+let start=null;
+if(!useFb){try{const em=localStorage.getItem('mw-session'),U=load('mw-users')||{};if(em&&U[em])start={id:U[em].id,name:U[em].name,email:em}}catch(e){}}
+setUser(start);
+if(useFb)fbReady().catch(()=>{});
 
 /* app: install, offline, tab bar */
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
